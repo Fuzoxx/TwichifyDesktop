@@ -33,15 +33,33 @@ public partial class MainWindow : Window
             _bridge.Post("app.update", new { state = "none" });
     }
 
-    private void RestartForUpdate()
+    private bool _updating;
+
+    private async void RestartForUpdate()
     {
-        if (_updates.Status?.State != "ready")
+        if (_updating || _updates.Status is not { State: "ready" } status)
             return;
 
-        // Le processus s'arrête sans événement de fermeture : on enregistre l'écoute en cours avant.
-        _tracker?.Flush();
-        _tray?.Dispose();
-        _updates.RestartToApply();
+        _updating = true;
+
+        try
+        {
+            // Laisse le temps de lire l'écran d'installation avant que la fenêtre se ferme.
+            _bridge.Post("app.update", new { state = "installing", version = status.Version, progress = 100 });
+            await Task.Delay(2000);
+
+            _updates.RestartToApply();
+
+            // Fermeture normale : l'écoute en cours est enregistrée et l'icône retirée.
+            _quitting = true;
+            Close();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine("Installation de la mise à jour impossible : " + ex.Message);
+            _updating = false;
+            PostUpdateStatus();
+        }
     }
 
     private void PostAppSettings() => _bridge.Post("app.settings", new

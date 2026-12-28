@@ -29,11 +29,14 @@ public sealed class UpdateService
         Changed?.Invoke();
     }
 
-    /// <summary>Redémarre sur la version déjà téléchargée.</summary>
+    /// <summary>
+    /// Installe la version téléchargée une fois l'application fermée, sans fenêtre, puis la relance.
+    /// L'appelant doit fermer l'application juste après.
+    /// </summary>
     public void RestartToApply()
     {
         if (_manager is not null && _ready is not null)
-            _manager.ApplyUpdatesAndRestart(_ready);
+            _manager.WaitExitThenApplyUpdates(_ready, silent: true, restart: true);
     }
 
     public UpdateService() => _timer.Tick += async (_, _) => await CheckAsync();

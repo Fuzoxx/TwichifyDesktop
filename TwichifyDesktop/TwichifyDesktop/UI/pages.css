@@ -163,3 +163,50 @@
 .update-card .primary-button {
     width: auto;
 }
+
+/* Écran d'installation d'une mise à jour */
+.update-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(147, 51, 234, .28), transparent 60%), #08090d;
+}
+
+.update-screen img {
+    width: 72px;
+    height: 72px;
+}
+
+.update-screen strong {
+    font-size: 22px;
+}
+
+.update-screen p {
+    max-width: 360px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.update-screen i {
+    width: 220px;
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, transparent, #a855f7, transparent) 0 0 / 50% 100% no-repeat, #201c2b;
+    animation: update-slide 1.2s linear infinite;
+}
+
+@keyframes update-slide {
+    from { background-position: -100% 0, 0 0; }
+    to { background-position: 200% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .update-screen i { animation: none; }
+}

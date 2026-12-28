@@ -34,7 +34,24 @@
         card.hidden = true;
     });
 
+    // Écran plein pendant l'installation, à la place de la fenêtre de l'installateur.
+    function showInstalling(version) {
+        const screen = document.createElement("div");
+        screen.className = "update-screen";
+        screen.setAttribute("role", "alert");
+        screen.innerHTML = '<img src="logo.svg" alt=""><strong></strong>' +
+            "<p>L'application se ferme et se relance toute seule dans quelques secondes.</p><i></i>";
+        screen.querySelector("strong").textContent = `Installation de la version ${version}`;
+        document.body.append(screen);
+    }
+
     function showUpdate(data) {
+        if (data.state === "installing") {
+            card.hidden = true;
+            showInstalling(data.version);
+            return;
+        }
+
         const ready = data.state === "ready";
         if (data.state === "none" || (ready && dismissed === data.version)) {
             card.hidden = true;
