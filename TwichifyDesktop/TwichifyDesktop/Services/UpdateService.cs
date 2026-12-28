@@ -47,14 +47,21 @@ public sealed class UpdateService
         _ = CheckAsync();
     }
 
-    private async Task CheckAsync()
+    /// <summary>Renvoie « found », « current », « busy », « dev » (version non installée) ou « error ».</summary>
+    public async Task<string> CheckAsync()
     {
         var repository = Assembly.GetExecutingAssembly()
             .GetCustomAttributes<AssemblyMetadataAttribute>()
             .FirstOrDefault(a => a.Key == "UpdateRepository")?.Value;
 
-        if (_busy || string.IsNullOrEmpty(repository))
-            return;
+        if (Status?.State == "ready")
+            return "found";
+
+        if (_busy)
+            return "busy";
+
+        if (string.IsNullOrEmpty(repository))
+            return "dev";
 
         _busy = true;
 
@@ -64,7 +71,7 @@ public sealed class UpdateService
 
             // Faux en développement ou en version non installée.
             if (!manager.IsInstalled)
-                return;
+                return "dev";
 
             var update = await manager.CheckForUpdatesAsync();
 
@@ -84,6 +91,8 @@ public sealed class UpdateService
                 _ready = update.TargetFullRelease;
                 SetStatus("ready", version, 100);
             }
+
+            return update is null ? "current" : "found";
         }
         catch (Exception ex)
         {
@@ -95,6 +104,8 @@ public sealed class UpdateService
                 Status = null;
                 Changed?.Invoke();
             }
+
+            return "error";
         }
         finally
         {

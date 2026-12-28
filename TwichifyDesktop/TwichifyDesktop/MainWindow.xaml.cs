@@ -33,6 +33,13 @@ public partial class MainWindow : Window
             _bridge.Post("app.update", new { state = "none" });
     }
 
+    private async Task CheckForUpdatesNowAsync()
+    {
+        var result = await _updates.CheckAsync();
+        _bridge.Post("app.update.checked", new { result });
+        PostUpdateStatus();
+    }
+
     private bool _updating;
 
     private async void RestartForUpdate()
@@ -270,6 +277,10 @@ public partial class MainWindow : Window
             case "app.settings.get":
                 PostAppSettings();
                 PostUpdateStatus();
+                break;
+
+            case "app.update.check":
+                _ = CheckForUpdatesNowAsync();
                 break;
 
             case "app.update.restart":

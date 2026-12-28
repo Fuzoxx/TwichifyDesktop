@@ -71,12 +71,34 @@
         card.querySelector("div").hidden = !ready;
     }
 
+    // Recherche manuelle depuis les Paramètres.
+    const check = document.getElementById("update-check");
+    const result = document.getElementById("update-result");
+    const RESULTS = {
+        found: "Une nouvelle version est disponible.",
+        current: "Tu as la dernière version.",
+        busy: "Une recherche ou un téléchargement est déjà en cours.",
+        dev: "Les mises à jour ne fonctionnent que sur l'application installée.",
+        error: "Recherche impossible. Vérifie ta connexion et réessaie."
+    };
+
+    check.addEventListener("click", () => {
+        check.disabled = true;
+        result.textContent = "Recherche en cours…";
+        dismissed = ""; // La notification fermée avec « Plus tard » réapparaît.
+        host.postMessage({ type: "app.update.check" });
+    });
+
     host.addEventListener("message", event => {
         const msg = event.data;
+        if (msg && msg.type === "app.update.checked" && msg.data) {
+            check.disabled = false;
+            result.textContent = RESULTS[msg.data.result] || RESULTS.error;
+        }
         if (msg && msg.type === "app.update" && msg.data) showUpdate(msg.data);
         if (!msg || msg.type !== "app.settings" || !msg.data) return;
 
-        if (msg.data.version) document.getElementById("app-version").textContent = `Version ${msg.data.version}`;
+        if (msg.data.version) document.getElementById("app-version").textContent = `Twichify Desktop ${msg.data.version}`;
         inputs.forEach(input => (input.checked = Boolean(msg.data[input.dataset.appSetting])));
     });
 
