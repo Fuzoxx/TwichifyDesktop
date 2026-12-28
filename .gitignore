@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+publish/
+portable/
+dist/
+Releases/
+*.pfx
+.env*

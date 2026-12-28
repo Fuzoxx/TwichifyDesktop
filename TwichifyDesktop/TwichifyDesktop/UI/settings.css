@@ -1,0 +1,597 @@
+/* Panneau de réglages d'un widget (page Widget musique). */
+
+.ws {
+    margin-top: 20px;
+    padding: 20px 22px 22px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+.ws-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ws-head h2 {
+    font-size: 15px;
+}
+
+.ws-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ws-dirty {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    color: #fcd34d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ws-dirty.show {
+    display: flex;
+}
+
+.ws-dirty i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fbbf24;
+}
+
+.ws-actions .primary-button {
+    width: auto;
+    padding: 9px 18px;
+}
+
+.ws-actions button:disabled {
+    opacity: .45;
+    cursor: default;
+    filter: none;
+}
+
+.ws-msg {
+    margin: 0 0 14px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.ws-msg.ok {
+    border: 1px solid rgba(16, 185, 129, .3);
+    background: rgba(16, 185, 129, .08);
+    color: #6ee7b7;
+}
+
+.ws-msg.error {
+    border: 1px solid rgba(255, 90, 110, .3);
+    background: rgba(255, 90, 110, .08);
+    color: #ffb4be;
+}
+
+.ws-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(10, 10, 14, .6);
+}
+
+.ws-tab {
+    flex: 1;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.ws-tab:hover {
+    color: #fff;
+}
+
+.ws-tab.active {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.ws-section {
+    margin: 0 0 12px;
+    color: #d4d4d8;
+    font-size: 12.5px;
+    font-weight: 650;
+}
+
+.ws-block {
+    margin-bottom: 26px;
+}
+
+.ws-block:last-child {
+    margin-bottom: 0;
+}
+
+.ws-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ws-chip {
+    padding: 7px 15px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.ws-chip:hover {
+    border-color: #4a3a5c;
+    color: #fff;
+}
+
+.ws-chip.active {
+    border-color: rgba(168, 85, 247, .6);
+    background: rgba(168, 85, 247, .14);
+    color: #e9d5ff;
+}
+
+.ws-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.ws-card {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.ws-card:hover {
+    border-color: #4a3a5c;
+    background: rgba(255, 255, 255, .02);
+}
+
+.ws-card.active {
+    border-color: rgba(168, 85, 247, .6);
+    background: rgba(168, 85, 247, .1);
+}
+
+.ws-card strong {
+    font-size: 13px;
+}
+
+.ws-card.active strong {
+    color: #d8b4fe;
+}
+
+.ws-card small {
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+.ws-source-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ws-source-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .02);
+    cursor: grab;
+    transition: .15s;
+}
+
+.ws-source-row:hover {
+    border-color: #4a3a5c;
+}
+
+.ws-source-row.dragging {
+    opacity: .45;
+}
+
+.ws-source-grip {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: -3px;
+}
+
+.ws-source-number {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(168, 85, 247, .14);
+    color: #d8b4fe;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ws-source-info {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    gap: 2px;
+}
+
+.ws-source-info strong {
+    color: #f4f4f5;
+    font-size: 12.5px;
+}
+
+.ws-source-info small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.ws-source-actions {
+    display: grid;
+    flex: 0 0 auto;
+}
+
+.ws-source-move {
+    width: 27px;
+    height: 24px;
+    border-radius: 6px;
+    color: #d4d4d8;
+    cursor: pointer;
+}
+
+.ws-source-move:hover:not(:disabled) {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+}
+
+.ws-source-move:disabled {
+    color: #52525b;
+    cursor: not-allowed;
+}
+
+.ws-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.ws-field + .ws-field {
+    margin-top: 10px;
+}
+
+.ws-field strong {
+    display: block;
+    font-size: 13px;
+}
+
+.ws-field small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+.ws-select {
+    min-width: 200px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #0b0b10;
+    color: #f5f3f8;
+    font-size: 12.5px;
+}
+
+.ws-color {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ws-color code {
+    color: #d4d4d8;
+    font-size: 12px;
+}
+
+.ws-color input {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid #3f3f46;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.ws-slider {
+    padding: 4px 0 12px;
+}
+
+.ws-slider-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.ws-slider-top span {
+    color: #d8b4fe;
+    font-variant-numeric: tabular-nums;
+}
+
+.ws-slider input[type="range"] {
+    width: 100%;
+    height: 4px;
+    appearance: none;
+    border-radius: 10px;
+    background: #2a2833;
+    cursor: pointer;
+}
+
+.ws-slider input[type="range"]::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    appearance: none;
+    border: 2px solid #1a0d26;
+    border-radius: 50%;
+    background: #c084fc;
+}
+
+.ws-toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+}
+
+.ws-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .15s;
+}
+
+.ws-toggle:hover {
+    border-color: #3a3745;
+}
+
+.ws-toggle.on {
+    border-color: rgba(168, 85, 247, .45);
+    background: rgba(168, 85, 247, .07);
+}
+
+.ws-toggle input {
+    position: relative;
+    flex-shrink: 0;
+    width: 34px;
+    height: 20px;
+    appearance: none;
+    border-radius: 20px;
+    background: #2a2833;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.ws-toggle input::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .15s;
+}
+
+.ws-toggle input:checked {
+    background: #9333ea;
+}
+
+.ws-toggle input:checked::after {
+    transform: translateX(14px);
+}
+
+.ws-state {
+    margin: 4px 0;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.ws-retry {
+    margin-top: 10px;
+}
+
+/* ==========================================
+   PAGES WIDGETS : même mise en page que le dashboard du site
+   (en-tête, réglages à gauche, aperçu fixe à droite)
+   ========================================== */
+
+.wp-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.wp-eyebrow {
+    margin-bottom: 7px;
+    color: #71717a;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 1.6px;
+}
+
+.wp-header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.widget-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+}
+
+.widget-config .ws {
+    margin-top: 0;
+}
+
+.widget-config .ws-cards,
+.widget-config .ws-toggles {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.wp-preview {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(9, 9, 11, .8);
+}
+
+.wp-preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+.wp-preview-head .status-dot {
+    margin-right: 6px;
+}
+
+.wp-preview .widget-stage {
+    border: 0;
+    background: transparent;
+}
+
+.widget-stage[data-size="music"] {
+    height: 360px;
+}
+
+.wp-caption {
+    color: #71717a;
+    font-size: 11.5px;
+    text-align: center;
+}
+
+@media (max-width: 1100px) {
+    .widget-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .wp-preview {
+        position: static;
+        order: -1;
+    }
+}
+
+/* Accueil : état du widget musique et cartes des widgets */
+
+.home-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+}
+
+.home-status strong,
+.home-status small,
+.home-widget strong,
+.home-widget small {
+    display: block;
+}
+
+.home-status strong,
+.home-widget strong {
+    font-size: 13px;
+}
+
+.home-status small,
+.home-widget small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+.home-widget {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+}
+
+.home-widget div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.home-widget .primary-button {
+    flex: 1;
+    width: auto;
+}

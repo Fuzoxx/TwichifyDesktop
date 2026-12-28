@@ -1,0 +1,46 @@
+# Publie Twichify Desktop dans les Releases quand un tag vX.Y.Z est poussé.
+name: Publier Twichify Desktop
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      PROJECT: TwichifyDesktop/TwichifyDesktop
+      REPO_URL: https://github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+
+      - name: Publier l'application
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          "VERSION=$version" >> $env:GITHUB_ENV
+          dotnet publish "$env:PROJECT/TwichifyDesktop.csproj" -c Release -r win-x64 --self-contained true -p:Version=$version -p:UpdateRepository=$env:REPO_URL -o publish
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Installer l'outil Velopack
+        run: dotnet tool install -g vpk --version 1.2.161
+
+      # Récupère la version précédente pour les mises à jour partielles (absente la première fois).
+      - name: Version précédente
+        continue-on-error: true
+        run: vpk download github --repoUrl $env:REPO_URL --token ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Créer l'installateur
+        run: vpk pack -u TwichifyDesktop -v $env:VERSION -p publish -e TwichifyDesktop.exe --packTitle "Twichify Desktop" -i "$env:PROJECT/app.ico"
+
+      - name: Publier la release
+        run: vpk upload github --repoUrl $env:REPO_URL --token ${{ secrets.GITHUB_TOKEN }} --publish --releaseName "Twichify Desktop $env:VERSION" --tag "v$env:VERSION"

@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Version>1.0.0</Version>
+    <!-- Point d'entrée dans Program.cs : Velopack doit s'exécuter avant WPF. -->
+    <StartupObject>TwichifyDesktop.Program</StartupObject>
+    <!-- Icône de l'exécutable, de la fenêtre et de la zone de notification. -->
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Identité de l'application -->
+    <AssemblyName>TwichifyDesktop</AssemblyName>
+    <RootNamespace>TwichifyDesktop</RootNamespace>
+    <Product>Twichify Desktop</Product>
+    <AssemblyTitle>Twichify Desktop</AssemblyTitle>
+    <Description>Application Windows compagnon de Twichify</Description>
+    <Company>Twichify</Company>
+    <Copyright>© Twichify</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Windows Forms sert uniquement à l'icône de notification : pas d'import global (noms en conflit avec WPF). -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Icône de la fenêtre et de la barre des tâches (MainWindow.xaml). -->
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+  <!-- Dépôt des mises à jour, renseigné par GitHub Actions. Vide en développement : aucune vérification. -->
+  <ItemGroup Condition="'$(UpdateRepository)' != ''">
+    <AssemblyMetadata Include="UpdateRepository" Value="$(UpdateRepository)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="UI\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

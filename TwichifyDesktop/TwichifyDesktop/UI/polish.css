@@ -1,0 +1,307 @@
+/* Finitions : en-têtes, cartes, sources audio, lecteur et connexion. Chargé après les autres feuilles. */
+
+/* En-têtes de page : même présentation que les pages widgets et le site */
+.page-title {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.page-title .eyebrow {
+    color: #71717a;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+}
+
+.page-title h1 {
+    margin-top: 7px;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.page-title p {
+    max-width: 640px;
+    line-height: 1.6;
+}
+
+.content-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, .008));
+    border-color: rgba(255, 255, 255, .09);
+}
+
+/* Réglages : chaque ligne devient une tuile */
+.content-card .setting-row {
+    margin-top: 10px;
+    padding: 15px 16px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .18);
+}
+
+/* Sources audio */
+.audio-source-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.audio-source-row {
+    padding: 15px 16px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .18);
+    transition: border-color .15s, background .15s;
+}
+
+.audio-source-row:has(input:checked) {
+    border-color: rgba(168, 85, 247, .5);
+    background: rgba(168, 85, 247, .09);
+}
+
+.audio-source-row input {
+    position: relative;
+    width: 34px;
+    height: 20px;
+    appearance: none;
+    border-radius: 20px;
+    background: #2a2833;
+    cursor: pointer;
+}
+
+.audio-source-row input::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .15s;
+}
+
+.audio-source-row input:checked {
+    background: #9333ea;
+}
+
+.audio-source-row input:checked::after {
+    transform: translateX(14px);
+}
+
+.audio-source-row input:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 2px;
+}
+
+.source-settings-empty {
+    grid-column: 1 / -1;
+}
+
+/* Lecteur et accueil */
+.music-card {
+    border-color: rgba(168, 85, 247, .2);
+    background:
+        radial-gradient(ellipse at 0% 0%, rgba(147, 51, 234, .16), transparent 55%),
+        var(--panel);
+}
+
+/* Connexion de l'application : le formulaire dans une carte */
+.gate-panel {
+    padding: clamp(26px, 3vw, 40px);
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 24px;
+    background: rgba(16, 17, 22, .82);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 60px rgba(147, 51, 234, .1);
+}
+
+.gate-benefits > div {
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .025);
+}
+
+.gate-button {
+    min-height: 48px;
+    font-size: 14px;
+}
+
+@media (max-width: 760px) {
+    .gate-panel {
+        padding: 24px;
+        border: 1px solid rgba(255, 255, 255, .1);
+    }
+}
+
+/* Connexion : une seule carte centrée (remplace la présentation en deux colonnes) */
+.gate-shell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(460px, 100%);
+    min-height: 0;
+    height: auto;
+    margin: auto;
+    padding: 32px;
+    gap: 22px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 24px;
+    background: rgba(16, 17, 22, .88);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 60px rgba(147, 51, 234, .12);
+}
+
+.gate-brand,
+.gate-panel {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-align: center;
+}
+
+.gate-brand-lockup {
+    justify-content: center;
+}
+
+.gate-brand-copy,
+.gate-benefits,
+.gate-brand > .gate-privacy {
+    display: none;
+}
+
+.gate-steps {
+    justify-content: center;
+}
+
+.gate-code-box strong {
+    font-size: 34px;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 760px) {
+    .gate-panel {
+        padding: 0;
+        border: 0;
+    }
+}
+
+/* Réglages du chat : champs texte, liste et couleurs par rôle */
+.ws-text {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0b0b0f;
+    color: inherit;
+    font: inherit;
+    resize: vertical;
+}
+
+.ws-role {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.ws-role .ws-toggle {
+    flex: 1;
+}
+
+.ws-role input[type="color"] {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* Bandeau : aperçu en haut sur toute la largeur, comme sur le site */
+#page-banner .widget-layout {
+    grid-template-columns: 1fr;
+}
+
+#page-banner .wp-preview {
+    order: -1;
+    top: 0;
+    z-index: 5;
+    background: #09090b;
+}
+
+#page-banner .widget-stage {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+#page-banner .widget-frame {
+    position: absolute;
+    top: 0;
+    max-width: none;
+}
+
+.ws-message {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .18);
+}
+
+.ws-message-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ws-message-row select {
+    flex: 1;
+}
+
+/* Paramètres : interrupteurs Windows */
+.content-card + .content-card {
+    margin-top: 16px;
+}
+
+.win-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 36px;
+    height: 20px;
+    appearance: none;
+    border-radius: 20px;
+    background: #2a2833;
+    cursor: pointer;
+}
+
+.win-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .15s;
+}
+
+.win-switch:checked {
+    background: #9333ea;
+}
+
+.win-switch:checked::after {
+    transform: translateX(16px);
+}
+
+.win-switch:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 2px;
+}
