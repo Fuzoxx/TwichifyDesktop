@@ -23,8 +23,30 @@ public partial class MainWindow : Window
     private bool _quitting;
     private readonly AppSettings _appSettings = AppSettings.Load();
 
+    private readonly UpdateService _updates = new();
+
+    private void PostUpdateStatus()
+    {
+        if (_updates.Status is { } status)
+            _bridge.Post("app.update", new { state = status.State, version = status.Version, progress = status.Progress });
+        else
+            _bridge.Post("app.update", new { state = "none" });
+    }
+
+    private void RestartForUpdate()
+    {
+        if (_updates.Status?.State != "ready")
+            return;
+
+        // Le processus s'arrête sans événement de fermeture : on enregistre l'écoute en cours avant.
+        _tracker?.Flush();
+        _tray?.Dispose();
+        _updates.RestartToApply();
+    }
+
     private void PostAppSettings() => _bridge.Post("app.settings", new
     {
+        version = typeof(MainWindow).Assembly.GetName().Version?.ToString(3),
         startup = TrayService.IsStartupEnabled(),
         startHidden = _appSettings.StartHidden,
         closeToTray = _appSettings.CloseToTray
@@ -113,7 +135,8 @@ public partial class MainWindow : Window
 
             await _smtc.StartAsync();
             await _auth.InitializeAsync();
-            new UpdateService().Start();
+            _updates.Changed += PostUpdateStatus;
+            _updates.Start();
 
             if (_statsDatabase is not null)
             {
@@ -228,6 +251,11 @@ public partial class MainWindow : Window
 
             case "app.settings.get":
                 PostAppSettings();
+                PostUpdateStatus();
+                break;
+
+            case "app.update.restart":
+                RestartForUpdate();
                 break;
 
             case "app.settings.set":

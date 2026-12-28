@@ -12,10 +12,54 @@
         });
     });
 
+    // Notification de mise à jour : progression, puis redémarrage au choix.
+    const card = document.createElement("div");
+    card.className = "update-card";
+    card.hidden = true;
+    card.setAttribute("role", "status");
+    card.innerHTML = '<strong></strong><p></p><progress max="100"></progress>' +
+        '<div><button type="button" class="primary-button">Redémarrer maintenant</button>' +
+        '<button type="button" class="ghost-button">Plus tard</button></div>';
+    document.body.append(card);
+
+    const [restart, later] = card.querySelectorAll("button");
+    let dismissed = "";
+
+    restart.addEventListener("click", () => {
+        restart.disabled = true;
+        host.postMessage({ type: "app.update.restart" });
+    });
+    later.addEventListener("click", () => {
+        dismissed = card.dataset.version;
+        card.hidden = true;
+    });
+
+    function showUpdate(data) {
+        const ready = data.state === "ready";
+        if (data.state === "none" || (ready && dismissed === data.version)) {
+            card.hidden = true;
+            return;
+        }
+
+        card.hidden = false;
+        card.dataset.version = data.version;
+        card.querySelector("strong").textContent = ready
+            ? `Version ${data.version} prête`
+            : `Téléchargement de la version ${data.version}…`;
+        card.querySelector("p").textContent = ready
+            ? "Redémarre maintenant, ou elle s'installera au prochain lancement."
+            : `${data.progress} %`;
+        card.querySelector("progress").value = data.progress;
+        card.querySelector("progress").hidden = ready;
+        card.querySelector("div").hidden = !ready;
+    }
+
     host.addEventListener("message", event => {
         const msg = event.data;
+        if (msg && msg.type === "app.update" && msg.data) showUpdate(msg.data);
         if (!msg || msg.type !== "app.settings" || !msg.data) return;
 
+        if (msg.data.version) document.getElementById("app-version").textContent = `Version ${msg.data.version}`;
         inputs.forEach(input => (input.checked = Boolean(msg.data[input.dataset.appSetting])));
     });
 

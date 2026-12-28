@@ -8,12 +8,33 @@ namespace TwichifyDesktop.Services;
 
 /// <summary>
 /// Télécharge les nouvelles versions publiées sur GitHub, au lancement puis toutes les 6 heures.
-/// La mise à jour s'applique au lancement suivant, pour ne jamais redémarrer pendant un stream.
+/// Sans clic sur « Redémarrer », la mise à jour s'applique au lancement suivant : jamais de redémarrage forcé en stream.
 /// </summary>
 public sealed class UpdateService
 {
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromHours(6) };
     private bool _busy;
+    private UpdateManager? _manager;
+    private VelopackAsset? _ready;
+    private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
+
+    /// <summary>État affiché dans l'application : « downloading » ou « ready ».</summary>
+    public (string State, string Version, int Progress)? Status { get; private set; }
+
+    public event Action? Changed;
+
+    private void SetStatus(string state, string version, int progress)
+    {
+        Status = (state, version, progress);
+        Changed?.Invoke();
+    }
+
+    /// <summary>Redémarre sur la version déjà téléchargée.</summary>
+    public void RestartToApply()
+    {
+        if (_manager is not null && _ready is not null)
+            _manager.ApplyUpdatesAndRestart(_ready);
+    }
 
     public UpdateService() => _timer.Tick += async (_, _) => await CheckAsync();
 
@@ -45,11 +66,32 @@ public sealed class UpdateService
             var update = await manager.CheckForUpdatesAsync();
 
             if (update is not null)
-                await manager.DownloadUpdatesAsync(update);
+            {
+                var version = update.TargetFullRelease.Version.ToString();
+                SetStatus("downloading", version, 0);
+
+                // La progression arrive sur un thread d'arrière-plan.
+                await manager.DownloadUpdatesAsync(update, progress => _dispatcher.BeginInvoke(() =>
+                {
+                    if (Status?.State == "downloading")
+                        SetStatus("downloading", version, progress);
+                }));
+
+                _manager = manager;
+                _ready = update.TargetFullRelease;
+                SetStatus("ready", version, 100);
+            }
         }
         catch (Exception ex)
         {
             Debug.WriteLine("Recherche de mise à jour impossible : " + ex.Message);
+
+            // Téléchargement interrompu : la notification disparaît, nouvel essai plus tard.
+            if (Status?.State == "downloading")
+            {
+                Status = null;
+                Changed?.Invoke();
+            }
         }
         finally
         {

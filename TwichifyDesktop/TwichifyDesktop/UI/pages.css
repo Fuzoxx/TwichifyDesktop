@@ -118,3 +118,48 @@
     height: 100%;
     display: block;
 }
+
+/* Notification de mise à jour */
+.update-card {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 100;
+    width: 320px;
+    padding: 16px;
+    border: 1px solid rgba(168, 85, 247, .45);
+    border-radius: 14px;
+    background: #121017;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
+}
+
+.update-card[hidden],
+.update-card [hidden] {
+    display: none;
+}
+
+.update-card strong {
+    font-size: 13px;
+}
+
+.update-card p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.update-card progress {
+    width: 100%;
+    margin-top: 10px;
+    accent-color: #a855f7;
+}
+
+.update-card div {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.update-card .primary-button {
+    width: auto;
+}
