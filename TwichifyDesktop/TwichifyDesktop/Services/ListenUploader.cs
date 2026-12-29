@@ -73,7 +73,7 @@ public sealed class ListenUploader
 
                 if (!ok)
                 {
-                    Debug.WriteLine("Envoi de l'historique impossible : " + error);
+                    AppLog.Write("Envoi de l'historique impossible : " + error);
                     break;
                 }
 
@@ -85,7 +85,7 @@ public sealed class ListenUploader
         }
         catch (Exception ex)
         {
-            Debug.WriteLine("Envoi de l'historique impossible : " + ex.Message);
+            AppLog.Write("Envoi de l'historique impossible : " + ex.Message);
         }
         finally
         {

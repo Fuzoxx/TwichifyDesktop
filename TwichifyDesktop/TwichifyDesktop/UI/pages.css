@@ -210,3 +210,20 @@
 @media (prefers-reduced-motion: reduce) {
     .update-screen i { animation: none; }
 }
+
+/* Diagnostic */
+.diag {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 20px;
+    font-size: 12.5px;
+}
+
+.diag dt {
+    color: var(--muted);
+}
+
+.diag dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}

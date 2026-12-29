@@ -59,7 +59,7 @@ public sealed class TrayService : IDisposable
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException)
         {
-            Debug.WriteLine("Lancement avec Windows non modifié : " + ex.Message);
+            AppLog.Write("Lancement avec Windows non modifié : " + ex.Message);
         }
     }
 

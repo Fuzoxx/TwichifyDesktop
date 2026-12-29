@@ -104,7 +104,7 @@ public sealed class NowPlayingSync
         }
         catch (Exception ex)
         {
-            Debug.WriteLine("Envoi de la musique impossible : " + ex.Message);
+            AppLog.Write("Envoi de la musique impossible : " + ex.Message);
         }
         finally
         {

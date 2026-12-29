@@ -71,6 +71,35 @@
         card.querySelector("div").hidden = !ready;
     }
 
+    // Diagnostic : relu à l'ouverture des Paramètres et sur demande.
+    const diagList = document.getElementById("diag-list");
+    const readDiagnostics = () => host.postMessage({ type: "app.diagnostics.get" });
+
+    document.getElementById("diag-refresh").addEventListener("click", readDiagnostics);
+    document.getElementById("diag-log").addEventListener("click", () => host.postMessage({ type: "app.log.open" }));
+    document.getElementById("diag-copy").addEventListener("click", event => {
+        const button = event.currentTarget;
+        host.postMessage({ type: "app.diagnostics.copy" });
+        button.textContent = "Copié ✓";
+        setTimeout(() => (button.textContent = "Copier"), 1500);
+    });
+    document.querySelectorAll('[data-page="settings"], [data-navigate="settings"]')
+        .forEach(button => button.addEventListener("click", readDiagnostics));
+    readDiagnostics();
+
+    host.addEventListener("message", event => {
+        const msg = event.data;
+        if (!msg || msg.type !== "app.diagnostics" || !msg.data) return;
+
+        diagList.replaceChildren(...msg.data.rows.flatMap(row => {
+            const label = document.createElement("dt");
+            const value = document.createElement("dd");
+            label.textContent = row.label;
+            value.textContent = row.value;
+            return [label, value];
+        }));
+    });
+
     // Recherche manuelle depuis les Paramètres.
     const check = document.getElementById("update-check");
     const result = document.getElementById("update-result");

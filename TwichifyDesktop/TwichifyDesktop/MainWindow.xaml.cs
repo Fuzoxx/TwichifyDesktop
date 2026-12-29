@@ -63,7 +63,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine("Installation de la mise à jour impossible : " + ex.Message);
+            AppLog.Write("Installation de la mise à jour impossible : " + ex.Message);
             _updating = false;
             PostUpdateStatus();
         }
@@ -135,6 +135,7 @@ public partial class MainWindow : Window
 
         _bridge = new BridgeService(Browser);
         _sync = new NowPlayingSync(_auth, _audioSources);
+        _sync.Sent += RecordSend;
         _sync.Sent += error => _bridge.Post("widgets.sync", new { ok = error is null, error });
 
         _smtc.StateChanged += OnPlayerStateChanged;
@@ -211,6 +212,7 @@ public partial class MainWindow : Window
         var sourceAllowed = !state.HasTrack || _audioSources.IsAllowed(state.SourceAppId);
         _bridge.SendPlayerState(sourceAllowed ? state : PlayerState.Empty);
         _tracker?.OnState(state, sourceAllowed);
+        _lastState = state;
         _sync.OnState(state);
     }
 
@@ -277,6 +279,18 @@ public partial class MainWindow : Window
             case "app.settings.get":
                 PostAppSettings();
                 PostUpdateStatus();
+                break;
+
+            case "app.diagnostics.get":
+                PostDiagnostics();
+                break;
+
+            case "app.diagnostics.copy":
+                CopyDiagnostics();
+                break;
+
+            case "app.log.open":
+                OpenLog();
                 break;
 
             case "app.update.check":

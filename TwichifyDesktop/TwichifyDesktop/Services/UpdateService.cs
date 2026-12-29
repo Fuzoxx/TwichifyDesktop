@@ -96,7 +96,7 @@ public sealed class UpdateService
         }
         catch (Exception ex)
         {
-            Debug.WriteLine("Recherche de mise à jour impossible : " + ex.Message);
+            AppLog.Write("Recherche de mise à jour impossible : " + ex.Message);
 
             // Téléchargement interrompu : la notification disparaît, nouvel essai plus tard.
             if (Status?.State == "downloading")

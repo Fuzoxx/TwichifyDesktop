@@ -25,7 +25,7 @@ public sealed class AppSettings
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
-            Debug.WriteLine("Préférences illisibles : " + ex.Message);
+            AppLog.Write("Préférences illisibles : " + ex.Message);
         }
 
         return new AppSettings();
@@ -40,7 +40,7 @@ public sealed class AppSettings
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Debug.WriteLine("Préférences non enregistrées : " + ex.Message);
+            AppLog.Write("Préférences non enregistrées : " + ex.Message);
         }
     }
 }
