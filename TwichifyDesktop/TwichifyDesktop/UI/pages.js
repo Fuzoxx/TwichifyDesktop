@@ -25,4 +25,48 @@
 
     watch(list, updateCount);
     if (list) list.addEventListener("change", updateCount);
+
+    // Guide « Bien démarrer » : masqué une fois les trois étapes faites, ou à la demande.
+    const guide = document.getElementById("guide");
+    const title = document.getElementById("player-track-title");
+    const emptyTitle = title ? title.textContent : "";
+    let done = {};
+
+    try {
+        done = JSON.parse(localStorage.getItem("guide")) || {};
+    } catch {
+        // Stockage indisponible : le guide repart de zéro.
+    }
+
+    function renderGuide() {
+        ["music", "link", "obs"].forEach(step => document.getElementById(`guide-${step}`).classList.toggle("done", !!done[step]));
+        guide.hidden = !!done.closed || (!!done.music && !!done.link && !!done.obs);
+    }
+
+    function mark(step) {
+        if (done[step]) return;
+        done[step] = true;
+        try {
+            localStorage.setItem("guide", JSON.stringify(done));
+        } catch {
+            // Sans stockage, l'état vaut jusqu'à la fermeture.
+        }
+        renderGuide();
+    }
+
+    watch(title, () => {
+        if (title.textContent !== emptyTitle) mark("music");
+    });
+    document.getElementById("guide-done").addEventListener("click", () => mark("obs"));
+    document.getElementById("guide-close").addEventListener("click", () => mark("closed"));
+
+    const host = window.chrome && window.chrome.webview;
+    if (host) {
+        host.addEventListener("message", event => {
+            const msg = event.data;
+            if (msg && msg.type === "widgets.copied" && msg.data && msg.data.ok) mark("link");
+        });
+    }
+
+    renderGuide();
 })();

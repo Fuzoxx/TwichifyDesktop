@@ -231,7 +231,8 @@
         position() {
             return [
                 choice("Position à l'écran", POSITIONS, "position"),
-                block("", slider("Largeur du widget", "widgetWidth", 200, 600, 10, v => `${v} px`))
+                block("", slider("Largeur du widget", "widgetWidth", 200, 600, 10, v => `${v} px`),
+                    el("p", "ws-state", "Dans OBS, règle la source Navigateur sur la largeur du widget + 32 px (412 pour 380), avec environ 600 px de haut."))
             ];
         }
     };
