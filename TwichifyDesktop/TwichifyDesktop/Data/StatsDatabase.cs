@@ -571,11 +571,10 @@ public sealed class StatsDatabase
             // ----- Bandeau : totaux sur tout l'historique + dernier morceau -----
             var all = Query(connection, """
                 SELECT COALESCE(SUM(listened_ms), 0),
-                       COALESCE(SUM(CASE WHEN listened_ms >= $min THEN 1 ELSE 0 END), 0)
+                       COUNT(*)
                 FROM listens;
                 """,
-                r => (Ms: r.GetInt64(0), Plays: r.GetInt32(1)),
-                minListen).First();
+                r => (Ms: r.GetInt64(0), Plays: r.GetInt32(1))).First();
 
             var last = Query(connection, """
                 SELECT title, artist, track_key, started_ms
