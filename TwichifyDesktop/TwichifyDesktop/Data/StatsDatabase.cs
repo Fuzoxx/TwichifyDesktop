@@ -572,9 +572,11 @@ public sealed class StatsDatabase
             var all = Query(connection, """
                 SELECT COALESCE(SUM(listened_ms), 0),
                        COUNT(*)
-                FROM listens;
+                FROM listens
+                WHERE listened_ms >= $min;
                 """,
-                r => (Ms: r.GetInt64(0), Plays: r.GetInt32(1))).First();
+                r => (Ms: r.GetInt64(0), Plays: r.GetInt32(1)),
+                minListen).First();
 
             var last = Query(connection, """
                 SELECT title, artist, track_key, started_ms
